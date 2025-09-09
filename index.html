@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estruturas de Seleção Composta - IF/ELSE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pastel: {
+                blue: "#E8F4FD",
+                purple: "#F3E8FF",
+                pink: "#FCE7F3",
+                green: "#ECFDF5",
+                yellow: "#FFFBEB",
+                orange: "#FFF7ED",
+                gray: "#F8FAFC",
+              },
+            },
+            animation: {
+              "fade-in": "fadeIn 0.6s ease-out",
+              "slide-up": "slideUp 0.5s ease-out",
+              "bounce-soft": "bounceSoft 2s infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-gradient-to-br from-pastel-blue via-pastel-purple to-pastel-pink min-h-screen"
+  >
+    <!-- Header -->
+    <header
+      class="bg-white/80 backdrop-blur-sm shadow-lg border-b border-purple-100"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-8">
+        <div class="text-center">
+          <h1
+            class="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-3"
+          >
+            Estruturas de Seleção Composta (IF-ELSE)
+          </h1>
+          <p class="text-gray-600 text-lg">
+            Lógica de Programação I • Curso Técnico de Informática
+          </p>
+          <div class="mt-4 flex justify-center items-center space-x-2">
+            <div
+              class="w-2 h-2 bg-purple-400 rounded-full animate-bounce-soft"
+            ></div>
+            <div
+              class="w-2 h-2 bg-blue-400 rounded-full animate-bounce-soft"
+              style="animation-delay: 0.2s"
+            ></div>
+            <div
+              class="w-2 h-2 bg-pink-400 rounded-full animate-bounce-soft"
+              style="animation-delay: 0.4s"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="bg-white/50 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="h-1 bg-gray-200 rounded-full overflow-hidden">
+          <div
+            id="progressBar"
+            class="h-full bg-gradient-to-r from-purple-500 to-blue-500 transition-all duration-500 ease-out"
+            style="width: 12.5%"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      class="bg-white/70 backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex flex-wrap justify-center gap-2">
+          <button
+            onclick="showSlide(0)"
+            class="nav-btn bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-600 hover:scale-105"
+          >
+            Introdução
+          </button>
+          <button
+            onclick="showSlide(1)"
+            class="nav-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-500 hover:text-white hover:scale-105"
+          >
+            Conceitos
+          </button>
+          <button
+            onclick="showSlide(2)"
+            class="nav-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-500 hover:text-white hover:scale-105"
+          >
+            Sintaxe
+          </button>
+          <button
+            onclick="showSlide(3)"
+            class="nav-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-500 hover:text-white hover:scale-105"
+          >
+            Operadores
+          </button>
+          <button
+            onclick="showSlide(4)"
+            class="nav-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-500 hover:text-white hover:scale-105"
+          >
+            Exemplos
+          </button>
+          <button
+            onclick="showSlide(5)"
+            class="nav-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-500 hover:text-white hover:scale-105"
+          >
+            Aninhadas
+          </button>
+          <button
+            onclick="showSlide(6)"
+            class="nav-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-500 hover:text-white hover:scale-105"
+          >
+            Práticas
+          </button>
+          <button
+            onclick="showSlide(7)"
+            class="nav-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-purple-500 hover:text-white hover:scale-105"
+          >
+            Laboratório
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+      <!-- Slide 0: Introdução -->
+      <div id="slide-0" class="slide animate-fade-in">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-purple-400 to-blue-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">🎯</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Bem-vindos à Jornada IF-ELSE!
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            Vamos dominar as estruturas de decisão que tornam nossos programas
+            inteligentes
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <div
+            class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-purple-100"
+          >
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 bg-pastel-green rounded-xl flex items-center justify-center mr-4"
+              >
+                <span class="text-2xl">💡</span>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-800">
+                O que vamos aprender?
+              </h3>
+            </div>
+            <ul class="space-y-3 text-gray-600">
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span
+                >Estruturas if-else
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span
+                >Operadores lógicos
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span
+                >Estruturas aninhadas
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>Boas
+                práticas
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span
+                >Projetos práticos
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-blue-100"
+          >
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 bg-pastel-blue rounded-xl flex items-center justify-center mr-4"
+              >
+                <span class="text-2xl">🚀</span>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-800">
+                Por que é importante?
+              </h3>
+            </div>
+            <ul class="space-y-3 text-gray-600">
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>Base
+                da programação
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>Usado
+                em todas as linguagens
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span
+                >Sistemas do mundo real
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span
+                >Desenvolve lógica
+              </li>
+              <li class="flex items-center">
+                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span
+                >Prepara para o futuro
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-pastel-purple to-pastel-pink rounded-2xl p-8 text-center"
+        >
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">
+            🌟 Exemplo do Dia a Dia
+          </h3>
+          <div class="bg-white/70 rounded-xl p-6 max-w-2xl mx-auto">
+            <p class="text-lg text-gray-700 mb-4">
+              <strong
+                >"Se estiver chovendo, levo guarda-chuva. Senão, levo óculos de
+                sol."</strong
+              >
+            </p>
+            <div class="grid md:grid-cols-3 gap-4 text-sm">
+              <div class="bg-blue-100 rounded-lg p-3">
+                <strong>Condição:</strong><br />Está chovendo?
+              </div>
+              <div class="bg-green-100 rounded-lg p-3">
+                <strong>Se SIM:</strong><br />Levo guarda-chuva
+              </div>
+              <div class="bg-orange-100 rounded-lg p-3">
+                <strong>Se NÃO:</strong><br />Levo óculos de sol
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 1: Conceitos -->
+      <div id="slide-1" class="slide hidden">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-green-400 to-blue-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">📖</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Conceitos Fundamentais
+          </h2>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-pastel-green to-pastel-blue rounded-2xl p-8 mb-8"
+        >
+          <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <span class="mr-3">🔍</span>Definição
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            A estrutura de seleção composta permite que o programa execute
+            diferentes blocos de código dependendo de uma condição. É como uma
+            bifurcação no caminho: se a condição for verdadeira, segue um
+            caminho; se for falsa, segue outro.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3"
+                >✅</span
+              >
+              Quando usar IF-ELSE?
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">1</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Validação de dados</strong>
+                  <p class="text-gray-600 text-sm">
+                    Verificar se idade é válida
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">2</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Sistemas de login</strong>
+                  <p class="text-gray-600 text-sm">
+                    Usuário correto ou incorreto
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">3</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Cálculos condicionais</strong>
+                  <p class="text-gray-600 text-sm">
+                    Desconto para clientes VIP
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3"
+                >🎯</span
+              >
+              Vantagens
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">✓</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Código organizado</strong>
+                  <p class="text-gray-600 text-sm">
+                    Lógica clara e estruturada
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">✓</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Fácil manutenção</strong>
+                  <p class="text-gray-600 text-sm">
+                    Mudanças simples e seguras
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">✓</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Menos erros</strong>
+                  <p class="text-gray-600 text-sm">Reduz bugs no código</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Demo -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3"
+              >🧪</span
+            >
+            Demonstração Interativa
+          </h3>
+          <div class="bg-pastel-purple rounded-xl p-6">
+            <p class="text-gray-700 mb-4">
+              Digite sua idade para ver o IF-ELSE em ação:
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <input
+                type="number"
+                id="idadeInput"
+                placeholder="Digite sua idade"
+                class="flex-1 px-4 py-3 rounded-lg border border-purple-200 focus:border-purple-400 focus:outline-none"
+              />
+              <button
+                onclick="_verificarIdade()"
+                class="px-6 py-3 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors"
+              >
+                Verificar
+              </button>
+            </div>
+            <div id="resultadoIdade" class="mt-4 p-4 rounded-lg hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Sintaxe -->
+      <div id="slide-2" class="slide hidden">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-orange-400 to-red-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">⚙️</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Sintaxe: Pseudocódigo vs Java
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 bg-pastel-orange rounded-xl flex items-center justify-center mr-4"
+              >
+                <span class="text-2xl">📝</span>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-800">Pseudocódigo</h3>
+            </div>
+            <div
+              class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono text-sm overflow-x-auto"
+            >
+              <div class="text-gray-500">// Estrutura básica</div>
+              <div>
+                <span class="text-blue-400">se</span> (condição)
+                <span class="text-blue-400">então</span>
+              </div>
+              <div class="ml-4 text-yellow-300">// bloco verdadeiro</div>
+              <div class="ml-4">comando1</div>
+              <div class="ml-4">comando2</div>
+              <div><span class="text-blue-400">senão</span></div>
+              <div class="ml-4 text-yellow-300">// bloco falso</div>
+              <div class="ml-4">comando3</div>
+              <div class="ml-4">comando4</div>
+              <div><span class="text-blue-400">fim se</span></div>
+            </div>
+          </div>
+
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 bg-pastel-blue rounded-xl flex items-center justify-center mr-4"
+              >
+                <span class="text-2xl">☕</span>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-800">Java</h3>
+            </div>
+            <div
+              class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono text-sm overflow-x-auto"
+            >
+              <div class="text-gray-500">// Estrutura básica</div>
+              <div><span class="text-purple-400">if</span> (condição) {</div>
+              <div class="ml-4 text-yellow-300">// bloco verdadeiro</div>
+              <div class="ml-4">comando1;</div>
+              <div class="ml-4">comando2;</div>
+              <div>} <span class="text-purple-400">else</span> {</div>
+              <div class="ml-4 text-yellow-300">// bloco falso</div>
+              <div class="ml-4">comando3;</div>
+              <div class="ml-4">comando4;</div>
+              <div>}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exemplo Prático -->
+        <div
+          class="bg-gradient-to-r from-pastel-green to-pastel-blue rounded-2xl p-8 mb-8"
+        >
+          <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+            <span class="mr-3">🔧</span>Exemplo: Verificação de Maioridade
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <h4 class="font-semibold text-gray-800 mb-3">Pseudocódigo:</h4>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-green-400 font-mono text-sm"
+              >
+                <div><span class="text-blue-400">leia</span> idade</div>
+                <div>
+                  <span class="text-blue-400">se</span> (idade >= 18)
+                  <span class="text-blue-400">então</span>
+                </div>
+                <div class="ml-4">
+                  <span class="text-blue-400">escreva</span>
+                  <span class="text-yellow-300">"Maior de idade"</span>
+                </div>
+                <div><span class="text-blue-400">senão</span></div>
+                <div class="ml-4">
+                  <span class="text-blue-400">escreva</span>
+                  <span class="text-yellow-300">"Menor de idade"</span>
+                </div>
+                <div><span class="text-blue-400">fim se</span></div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-gray-800 mb-3">Java:</h4>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-green-400 font-mono text-sm"
+              >
+                <div>
+                  <span class="text-blue-400">Scanner</span> sc =
+                  <span class="text-purple-400">new</span>
+                  <span class="text-blue-400">Scanner</span>(System.in);
+                </div>
+                <div>
+                  <span class="text-blue-400">int</span> idade = sc.nextInt();
+                </div>
+                <div class="mt-2">
+                  <span class="text-purple-400">if</span> (idade >= 18) {
+                </div>
+                <div class="ml-4">
+                  System.out.println(<span class="text-yellow-300"
+                    >"Maior de idade"</span
+                  >);
+                </div>
+                <div>} <span class="text-purple-400">else</span> {</div>
+                <div class="ml-4">
+                  System.out.println(<span class="text-yellow-300"
+                    >"Menor de idade"</span
+                  >);
+                </div>
+                <div>}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pontos Importantes -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center mr-3"
+              >⚠️</span
+            >
+            Pontos Importantes
+          </h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">1</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Chaves { }</strong>
+                  <p class="text-gray-600 text-sm">
+                    Obrigatórias em Java, mesmo com um comando
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">2</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Ponto e vírgula</strong>
+                  <p class="text-gray-600 text-sm">
+                    Necessário após cada comando em Java
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">3</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Indentação</strong>
+                  <p class="text-gray-600 text-sm">
+                    Melhora a legibilidade do código
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1"
+                >
+                  <span class="text-white text-xs">4</span>
+                </div>
+                <div>
+                  <strong class="text-gray-800">Condição</strong>
+                  <p class="text-gray-600 text-sm">
+                    Deve retornar verdadeiro ou falso
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Operadores Lógicos -->
+      <div id="slide-3" class="slide hidden">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-pink-400 to-purple-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">🧠</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Operadores Lógicos
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Combinando condições para decisões mais inteligentes
+          </p>
+        </div>
+
+        <!-- Operadores Principais -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div
+            class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg text-center"
+          >
+            <div
+              class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-green-600">&&</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">E (AND)</h3>
+            <p class="text-gray-600 text-sm mb-4">
+              Ambas condições devem ser verdadeiras
+            </p>
+            <div class="bg-green-50 rounded-lg p-3 text-xs font-mono">
+              idade >= 18 && temCNH
+            </div>
+          </div>
+
+          <div
+            class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg text-center"
+          >
+            <div
+              class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-blue-600">||</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">OU (OR)</h3>
+            <p class="text-gray-600 text-sm mb-4">
+              Pelo menos uma deve ser verdadeira
+            </p>
+            <div class="bg-blue-50 rounded-lg p-3 text-xs font-mono">
+              sabado || domingo
+            </div>
+          </div>
+
+          <div
+            class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg text-center"
+          >
+            <div
+              class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-purple-600">!</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">NÃO (NOT)</h3>
+            <p class="text-gray-600 text-sm mb-4">Inverte o valor lógico</p>
+            <div class="bg-purple-50 rounded-lg p-3 text-xs font-mono">
+              !chovendo
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabelas Verdade -->
+        <div
+          class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg mb-8"
+        >
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center mr-3"
+              >📊</span
+            >
+            Tabelas Verdade
+          </h3>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Tabela AND -->
+            <div>
+              <h4 class="font-semibold text-center mb-3 text-green-600">
+                Operador && (E)
+              </h4>
+              <div class="overflow-hidden rounded-lg border border-gray-200">
+                <table class="w-full text-sm">
+                  <thead class="bg-green-500 text-white">
+                    <tr>
+                      <th class="p-3">A</th>
+                      <th class="p-3">B</th>
+                      <th class="p-3">A && B</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white">
+                    <tr class="border-b">
+                      <td class="p-3 text-center">V</td>
+                      <td class="p-3 text-center">V</td>
+                      <td
+                        class="p-3 text-center bg-green-100 font-bold text-green-600"
+                      >
+                        V
+                      </td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="p-3 text-center">V</td>
+                      <td class="p-3 text-center">F</td>
+                      <td
+                        class="p-3 text-center bg-red-100 font-bold text-red-600"
+                      >
+                        F
+                      </td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="p-3 text-center">F</td>
+                      <td class="p-3 text-center">V</td>
+                      <td
+                        class="p-3 text-center bg-red-100 font-bold text-red-600"
+                      >
+                        F
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 text-center">F</td>
+                      <td class="p-3 text-center">F</td>
+                      <td
+                        class="p-3 text-center bg-red-100 font-bold text-red-600"
+                      >
+                        F
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tabela OR -->
+            <div>
+              <h4 class="font-semibold text-center mb-3 text-blue-600">
+                Operador || (OU)
+              </h4>
+              <div class="overflow-hidden rounded-lg border border-gray-200">
+                <table class="w-full text-sm">
+                  <thead class="bg-blue-500 text-white">
+                    <tr>
+                      <th class="p-3">A</th>
+                      <th class="p-3">B</th>
+                      <th class="p-3">A || B</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white">
+                    <tr class="border-b">
+                      <td class="p-3 text-center">V</td>
+                      <td class="p-3 text-center">V</td>
+                      <td
+                        class="p-3 text-center bg-green-100 font-bold text-green-600"
+                      >
+                        V
+                      </td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="p-3 text-center">V</td>
+                      <td class="p-3 text-center">F</td>
+                      <td
+                        class="p-3 text-center bg-green-100 font-bold text-green-600"
+                      >
+                        V
+                      </td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="p-3 text-center">F</td>
+                      <td class="p-3 text-center">V</td>
+                      <td
+                        class="p-3 text-center bg-green-100 font-bold text-green-600"
+                      >
+                        V
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 text-center">F</td>
+                      <td class="p-3 text-center">F</td>
+                      <td
+                        class="p-3 text-center bg-red-100 font-bold text-red-600"
+                      >
+                        F
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tabela NOT -->
+            <div>
+              <h4 class="font-semibold text-center mb-3 text-purple-600">
+                Operador ! (NÃO)
+              </h4>
+              <div class="overflow-hidden rounded-lg border border-gray-200">
+                <table class="w-full text-sm">
+                  <thead class="bg-purple-500 text-white">
+                    <tr>
+                      <th class="p-3">A</th>
+                      <th class="p-3">!A</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white">
+                    <tr class="border-b">
+                      <td class="p-3 text-center">V</td>
+                      <td
+                        class="p-3 text-center bg-red-100 font-bold text-red-600"
+                      >
+                        F
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 text-center">F</td>
+                      <td
+                        class="p-3 text-center bg-green-100 font-bold text-green-600"
+                      >
+                        V
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demonstração Interativa -->
+        <div
+          class="bg-gradient-to-r from-pastel-pink to-pastel-purple rounded-2xl p-8"
+        >
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center mr-3"
+              >🧪</span
+            >
+            Teste os Operadores Lógicos
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white/70 rounded-xl p-6">
+              <h4 class="font-semibold mb-4">Configure os valores:</h4>
+              <div class="space-y-4">
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="valorA"
+                    class="mr-3 w-5 h-5 text-purple-600"
+                  />
+                  <span>A = verdadeiro</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="valorB"
+                    class="mr-3 w-5 h-5 text-purple-600"
+                  />
+                  <span>B = verdadeiro</span>
+                </label>
+                <button
+                  onclick="alert('Atividade para implementar em sala!')"
+                  class="w-full px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors"
+                >
+                  Calcular
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white/70 rounded-xl p-6">
+              <h4 class="font-semibold mb-4">Resultados:</h4>
+              <div id="resultadosOperadores" class="space-y-2 text-sm">
+                <div>
+                  A && B =
+                  <span class="font-mono bg-gray-100 px-2 py-1 rounded"
+                    >Para implementar</span
+                  >
+                </div>
+                <div>
+                  A || B =
+                  <span class="font-mono bg-gray-100 px-2 py-1 rounded"
+                    >Para implementar</span
+                  >
+                </div>
+                <div>
+                  !A =
+                  <span class="font-mono bg-gray-100 px-2 py-1 rounded"
+                    >Para implementar</span
+                  >
+                </div>
+                <div>
+                  !B =
+                  <span class="font-mono bg-gray-100 px-2 py-1 rounded"
+                    >Para implementar</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Exemplos Práticos -->
+      <div id="slide-4" class="slide hidden">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">💼</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Exemplos Práticos
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Aplicações reais do IF-ELSE no dia a dia
+          </p>
+        </div>
+
+        <!-- Sistema de Login Interativo -->
+        <div
+          class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg mb-8"
+        >
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3"
+              >🔐</span
+            >
+            Sistema de Login Interativo
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-semibold mb-4">Código Java:</h4>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-green-400 font-mono text-sm overflow-x-auto"
+              >
+                <div>
+                  <span class="text-blue-400">String</span> usuario =
+                  <span class="text-yellow-300">"admin"</span>;
+                </div>
+                <div>
+                  <span class="text-blue-400">String</span> senha =
+                  <span class="text-yellow-300">"123456"</span>;
+                </div>
+                <div class="mt-2">
+                  <span class="text-purple-400">if</span>
+                  (inputUser.equals(usuario) &&
+                </div>
+                <div class="ml-4">inputSenha.equals(senha)) {</div>
+                <div class="ml-4">
+                  System.out.println(<span class="text-yellow-300"
+                    >"Login OK!"</span
+                  >);
+                </div>
+                <div>} <span class="text-purple-400">else</span> {</div>
+                <div class="ml-4">
+                  System.out.println(<span class="text-yellow-300"
+                    >"Acesso negado!"</span
+                  >);
+                </div>
+                <div>}</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold mb-4">Teste aqui:</h4>
+              <div class="space-y-4">
+                <input
+                  type="text"
+                  id="loginUser"
+                  placeholder="Usuário (admin)"
+                  class="w-full px-4 py-3 rounded-lg border border-blue-200 focus:border-blue-400 focus:outline-none"
+                />
+                <input
+                  type="password"
+                  id="loginSenha"
+                  placeholder="Senha (123456)"
+                  class="w-full px-4 py-3 rounded-lg border border-blue-200 focus:border-blue-400 focus:outline-none"
+                />
+                <button
+                  onclick="_testarLogin()"
+                  class="w-full px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+                >
+                  🔐 Fazer Login
+                </button>
+                <div id="resultadoLogin" class="p-4 rounded-lg hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculadora de Desconto -->
+        <div
+          class="bg-gradient-to-r from-pastel-green to-pastel-blue rounded-2xl p-8 mb-8"
+        >
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3"
+              >💰</span
+            >
+            Calculadora de Desconto Inteligente
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <div class="bg-white/70 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Configure a compra:</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium mb-2"
+                      >Valor da compra (R$):</label
+                    >
+                    <input
+                      type="number"
+                      id="valorCompra"
+                      value="150"
+                      class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-green-400 focus:outline-none"
+                    />
+                  </div>
+                  <div class="flex items-center space-x-4">
+                    <label class="flex items-center">
+                      <input type="checkbox" id="clienteVIP" class="mr-2" />
+                      <span class="text-sm">Cliente VIP</span>
+                    </label>
+                    <label class="flex items-center">
+                      <input type="checkbox" id="temCupom" class="mr-2" />
+                      <span class="text-sm">Tem cupom</span>
+                    </label>
+                  </div>
+                  <button
+                    onclick="alert('Atividade para implementar em sala!')"
+                    class="w-full px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+                  >
+                    Calcular Desconto
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="bg-white/70 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Lógica do desconto:</h4>
+                <div class="text-sm space-y-2 mb-4">
+                  <div class="flex items-center">
+                    <span class="w-3 h-3 bg-green-400 rounded-full mr-2"></span>
+                    <span>Compra ≥ R$ 100,00 + VIP = 15% desconto</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-3 h-3 bg-blue-400 rounded-full mr-2"></span>
+                    <span>Compra ≥ R$ 100,00 + Cupom = 10% desconto</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-3 h-3 bg-gray-400 rounded-full mr-2"></span>
+                    <span>Outros casos = sem desconto</span>
+                  </div>
+                </div>
+                <div
+                  id="resultadoDesconto"
+                  class="p-4 bg-gray-100 rounded-lg text-center"
+                >
+                  <span class="text-gray-500">Para implementar em sala</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classificador de Idade -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3"
+              >👤</span
+            >
+            Classificador de Faixa Etária
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-semibold mb-4">
+                Código com múltiplas condições:
+              </h4>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-green-400 font-mono text-xs overflow-x-auto"
+              >
+                <div>
+                  <span class="text-purple-400">if</span> (idade >= 0 && idade
+                  <= 12) {
+                </div>
+                <div class="ml-4">
+                  categoria = <span class="text-yellow-300">"Criança"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (idade >= 13 &&
+                  idade <= 17) {
+                </div>
+                <div class="ml-4">
+                  categoria =
+                  <span class="text-yellow-300">"Adolescente"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (idade >= 18 &&
+                  idade <= 59) {
+                </div>
+                <div class="ml-4">
+                  categoria = <span class="text-yellow-300">"Adulto"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (idade >= 60) {
+                </div>
+                <div class="ml-4">
+                  categoria = <span class="text-yellow-300">"Idoso"</span>;
+                </div>
+                <div>} <span class="text-purple-400">else</span> {</div>
+                <div class="ml-4">
+                  categoria =
+                  <span class="text-yellow-300">"Idade inválida"</span>;
+                </div>
+                <div>}</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold mb-4">Teste a classificação:</h4>
+              <div class="space-y-4">
+                <input
+                  type="number"
+                  id="idadeClassificacao"
+                  placeholder="Digite uma idade"
+                  class="w-full px-4 py-3 rounded-lg border border-purple-200 focus:border-purple-400 focus:outline-none"
+                />
+                <button
+                  onclick="alert('Atividade para implementar em sala!')"
+                  class="w-full px-4 py-3 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors"
+                >
+                  Classificar Idade
+                </button>
+                <div
+                  id="resultadoClassificacao"
+                  class="p-4 rounded-lg bg-gray-100 text-center"
+                >
+                  <span class="text-gray-500">Para implementar em sala</span>
+                </div>
+              </div>
+
+              <div class="mt-6 grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-blue-100 p-2 rounded text-center">
+                  0-12: Criança
+                </div>
+                <div class="bg-green-100 p-2 rounded text-center">
+                  13-17: Adolescente
+                </div>
+                <div class="bg-yellow-100 p-2 rounded text-center">
+                  18-59: Adulto
+                </div>
+                <div class="bg-purple-100 p-2 rounded text-center">
+                  60+: Idoso
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Estruturas Aninhadas -->
+      <div id="slide-5" class="slide hidden">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">🏗️</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Estruturas Aninhadas
+          </h2>
+          <p class="text-gray-600 text-lg">
+            IF-ELSE IF para múltiplas condições
+          </p>
+        </div>
+
+        <!-- Conceito -->
+        <div
+          class="bg-gradient-to-r from-pastel-blue to-pastel-purple rounded-2xl p-8 mb-8"
+        >
+          <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <span class="mr-3">🔗</span>Conceito
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed mb-6">
+            Estruturas aninhadas permitem testar múltiplas condições em
+            sequência, executando apenas o primeiro bloco cuja condição seja
+            verdadeira. É como uma escada de decisões!
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white/70 rounded-xl p-6">
+              <h4 class="font-semibold mb-3 flex items-center">
+                <span
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-2 text-white text-xs"
+                  >✓</span
+                >
+                Como funciona
+              </h4>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li>• Testa condições em ordem</li>
+                <li>• Para na primeira verdadeira</li>
+                <li>• Executa apenas um bloco</li>
+                <li>• else é opcional (caso padrão)</li>
+              </ul>
+            </div>
+
+            <div class="bg-white/70 rounded-xl p-6">
+              <h4 class="font-semibold mb-3 flex items-center">
+                <span
+                  class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center mr-2 text-white text-xs"
+                  >!</span
+                >
+                Pontos importantes
+              </h4>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li>• Ordem das condições importa</li>
+                <li>• Pode ter vários else if</li>
+                <li>• Mais eficiente que IFs separados</li>
+                <li>• Evita condições desnecessárias</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sintaxe -->
+        <div
+          class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg mb-8"
+        >
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center mr-3"
+              >⚙️</span
+            >
+            Sintaxe Geral
+          </h3>
+
+          <div
+            class="bg-gray-900 rounded-xl p-6 text-green-400 font-mono text-sm overflow-x-auto"
+          >
+            <div><span class="text-purple-400">if</span> (condição1) {</div>
+            <div class="ml-4 text-yellow-300">
+              // bloco 1 - primeira condição verdadeira
+            </div>
+            <div class="ml-4">comando1;</div>
+            <div>
+              } <span class="text-purple-400">else if</span> (condição2) {
+            </div>
+            <div class="ml-4 text-yellow-300">
+              // bloco 2 - segunda condição verdadeira
+            </div>
+            <div class="ml-4">comando2;</div>
+            <div>
+              } <span class="text-purple-400">else if</span> (condição3) {
+            </div>
+            <div class="ml-4 text-yellow-300">
+              // bloco 3 - terceira condição verdadeira
+            </div>
+            <div class="ml-4">comando3;</div>
+            <div>} <span class="text-purple-400">else</span> {</div>
+            <div class="ml-4 text-yellow-300">
+              // bloco padrão - nenhuma condição verdadeira
+            </div>
+            <div class="ml-4">comandoPadrao;</div>
+            <div>}</div>
+          </div>
+        </div>
+
+        <!-- Sistema de Notas Interativo -->
+        <div
+          class="bg-gradient-to-r from-pastel-green to-pastel-yellow rounded-2xl p-8 mb-8"
+        >
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3"
+              >🎯</span
+            >
+            Sistema de Notas Completo
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-semibold mb-4">Código Java:</h4>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-green-400 font-mono text-xs overflow-x-auto"
+              >
+                <div>
+                  <span class="text-purple-400">if</span> (nota >= 90 && nota <=
+                  100) {
+                </div>
+                <div class="ml-4">
+                  conceito = <span class="text-yellow-300">"A"</span>;
+                </div>
+                <div class="ml-4">
+                  status = <span class="text-yellow-300">"Excelente"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (nota >= 80) {
+                </div>
+                <div class="ml-4">
+                  conceito = <span class="text-yellow-300">"B"</span>;
+                </div>
+                <div class="ml-4">
+                  status = <span class="text-yellow-300">"Bom"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (nota >= 70) {
+                </div>
+                <div class="ml-4">
+                  conceito = <span class="text-yellow-300">"C"</span>;
+                </div>
+                <div class="ml-4">
+                  status = <span class="text-yellow-300">"Regular"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (nota >= 60) {
+                </div>
+                <div class="ml-4">
+                  conceito = <span class="text-yellow-300">"D"</span>;
+                </div>
+                <div class="ml-4">
+                  status = <span class="text-yellow-300">"Insuficiente"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (nota >= 0) {
+                </div>
+                <div class="ml-4">
+                  conceito = <span class="text-yellow-300">"F"</span>;
+                </div>
+                <div class="ml-4">
+                  status = <span class="text-yellow-300">"Reprovado"</span>;
+                </div>
+                <div>} <span class="text-purple-400">else</span> {</div>
+                <div class="ml-4">
+                  conceito = <span class="text-yellow-300">"Inválido"</span>;
+                </div>
+                <div>}</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold mb-4">Teste o sistema:</h4>
+              <div class="bg-white/70 rounded-xl p-6">
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium mb-2"
+                      >Nota (0-100):</label
+                    >
+                    <input
+                      type="number"
+                      id="notaInput"
+                      min="0"
+                      max="100"
+                      placeholder="Digite a nota"
+                      class="w-full px-4 py-3 rounded-lg border border-green-200 focus:border-green-400 focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    onclick="alert('Atividade para implementar em sala!')"
+                    class="w-full px-4 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+                  >
+                    📊 Calcular Conceito
+                  </button>
+                  <div
+                    id="resultadoNota"
+                    class="p-4 rounded-lg bg-gray-100 text-center"
+                  >
+                    <span class="text-gray-500">Para implementar em sala</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-5 gap-1 text-xs">
+                <div class="bg-green-500 text-white p-2 rounded text-center">
+                  A: 90-100
+                </div>
+                <div class="bg-blue-500 text-white p-2 rounded text-center">
+                  B: 80-89
+                </div>
+                <div class="bg-yellow-500 text-white p-2 rounded text-center">
+                  C: 70-79
+                </div>
+                <div class="bg-orange-500 text-white p-2 rounded text-center">
+                  D: 60-69
+                </div>
+                <div class="bg-red-500 text-white p-2 rounded text-center">
+                  F: 0-59
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparação: IF separados vs IF-ELSE IF -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center mr-3"
+              >⚖️</span
+            >
+            Comparação: IF separados vs IF-ELSE IF
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-semibold mb-4 text-red-600">
+                ❌ IFs Separados (Ineficiente)
+              </h4>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-green-400 font-mono text-xs"
+              >
+                <div>
+                  <span class="text-purple-400">if</span> (nota >= 90) conceito
+                  = <span class="text-yellow-300">"A"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">if</span> (nota >= 80 && nota <
+                  90) conceito = <span class="text-yellow-300">"B"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">if</span> (nota >= 70 && nota <
+                  80) conceito = <span class="text-yellow-300">"C"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">if</span> (nota >= 60 && nota <
+                  70) conceito = <span class="text-yellow-300">"D"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">if</span> (nota < 60) conceito =
+                  <span class="text-yellow-300">"F"</span>;
+                </div>
+              </div>
+              <div class="mt-3 text-sm text-red-600">
+                • Testa todas as condições<br />
+                • Condições mais complexas<br />
+                • Menos eficiente
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold mb-4 text-green-600">
+                ✅ IF-ELSE IF (Eficiente)
+              </h4>
+              <div
+                class="bg-gray-900 rounded-xl p-4 text-green-400 font-mono text-xs"
+              >
+                <div>
+                  <span class="text-purple-400">if</span> (nota >= 90) conceito
+                  = <span class="text-yellow-300">"A"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">else if</span> (nota >= 80)
+                  conceito = <span class="text-yellow-300">"B"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">else if</span> (nota >= 70)
+                  conceito = <span class="text-yellow-300">"C"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">else if</span> (nota >= 60)
+                  conceito = <span class="text-yellow-300">"D"</span>;
+                </div>
+                <div>
+                  <span class="text-purple-400">else</span> conceito =
+                  <span class="text-yellow-300">"F"</span>;
+                </div>
+              </div>
+              <div class="mt-3 text-sm text-green-600">
+                • Para na primeira verdadeira<br />
+                • Condições mais simples<br />
+                • Mais eficiente
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Boas Práticas -->
+      <div id="slide-6" class="slide hidden">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-emerald-400 to-teal-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">✨</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Boas Práticas & Atividades
+          </h2>
+          <p class="text-gray-600 text-lg">Escreva código limpo e eficiente</p>
+        </div>
+
+        <!-- Boas Práticas -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <div
+            class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border border-green-200"
+          >
+            <h3
+              class="text-xl font-semibold text-green-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center mr-3 text-white"
+                >✅</span
+              >
+              Faça Sempre
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >1</span
+                >
+                <div>
+                  <strong class="text-green-800">Use chaves { }</strong>
+                  <p class="text-green-600 text-sm">Mesmo com um comando só</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >2</span
+                >
+                <div>
+                  <strong class="text-green-800">Indente corretamente</strong>
+                  <p class="text-green-600 text-sm">
+                    Facilita a leitura do código
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >3</span
+                >
+                <div>
+                  <strong class="text-green-800">Nomes claros</strong>
+                  <p class="text-green-600 text-sm">
+                    Variáveis com nomes descritivos
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >4</span
+                >
+                <div>
+                  <strong class="text-green-800"
+                    >Comente condições complexas</strong
+                  >
+                  <p class="text-green-600 text-sm">
+                    Explique a lógica quando necessário
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >5</span
+                >
+                <div>
+                  <strong class="text-green-800"
+                    >Valide dados de entrada</strong
+                  >
+                  <p class="text-green-600 text-sm">
+                    Sempre verifique valores inválidos
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-8 border border-red-200"
+          >
+            <h3
+              class="text-xl font-semibold text-red-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center mr-3 text-white"
+                >❌</span
+              >
+              Evite
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >1</span
+                >
+                <div>
+                  <strong class="text-red-800"
+                    >Condições muito complexas</strong
+                  >
+                  <p class="text-red-600 text-sm">Divida em partes menores</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >2</span
+                >
+                <div>
+                  <strong class="text-red-800">Muitos níveis aninhados</strong>
+                  <p class="text-red-600 text-sm">Máximo 3-4 níveis</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >3</span
+                >
+                <div>
+                  <strong class="text-red-800">Código duplicado</strong>
+                  <p class="text-red-600 text-sm">Reutilize código comum</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >4</span
+                >
+                <div>
+                  <strong class="text-red-800">Variáveis confusas</strong>
+                  <p class="text-red-600 text-sm">
+                    Evite nomes como a, b, x, y
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <span
+                  class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                  >5</span
+                >
+                <div>
+                  <strong class="text-red-800">Condições desnecessárias</strong>
+                  <p class="text-red-600 text-sm">
+                    if (condicao == true) é redundante
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atividades Práticas -->
+        <div class="space-y-8">
+          <!-- Atividade 1 -->
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3"
+                >📝</span
+              >
+              Atividade 1: Operadores Lógicos
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-semibold mb-4">Dadas as variáveis:</h4>
+                <div class="bg-gray-100 rounded-lg p-4 font-mono text-sm">
+                  boolean a = true;<br />
+                  boolean b = false;<br />
+                  boolean c = true;
+                </div>
+
+                <h4 class="font-semibold mt-6 mb-4">Calcule:</h4>
+                <div class="space-y-2 text-sm">
+                  <div>1. a && b = ?</div>
+                  <div>2. a || b = ?</div>
+                  <div>3. !a = ?</div>
+                  <div>4. a && (b || c) = ?</div>
+                  <div>5. !(a && b) || c = ?</div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-semibold mb-4">Teste suas respostas:</h4>
+                <button
+                  onclick="_mostrarRespostasLogicas()"
+                  class="w-full px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors mb-4"
+                >
+                  Dica para Discussão
+                </button>
+                <div
+                  id="respostasLogicas"
+                  class="bg-blue-50 rounded-lg p-4 hidden"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Atividade 2 -->
+          <div
+            class="bg-gradient-to-r from-pastel-yellow to-pastel-orange rounded-2xl p-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center mr-3"
+                >🔍</span
+              >
+              Atividade 2: Análise de Código
+            </h3>
+
+            <div class="bg-white/70 rounded-xl p-6 mb-6">
+              <h4 class="font-semibold mb-4">
+                Analise este código e identifique o problema:
+              </h4>
+              <div
+                class="bg-gray-900 rounded-lg p-4 text-green-400 font-mono text-sm"
+              >
+                <div><span class="text-blue-400">int</span> idade = 65;</div>
+                <div><span class="text-blue-400">String</span> categoria;</div>
+                <div class="mt-2">
+                  <span class="text-purple-400">if</span> (idade > 18) {
+                </div>
+                <div class="ml-4">
+                  categoria = <span class="text-yellow-300">"Adulto"</span>;
+                </div>
+                <div>
+                  } <span class="text-purple-400">else if</span> (idade > 60) {
+                </div>
+                <div class="ml-4">
+                  categoria = <span class="text-yellow-300">"Idoso"</span>;
+                </div>
+                <div>} <span class="text-purple-400">else</span> {</div>
+                <div class="ml-4">
+                  categoria = <span class="text-yellow-300">"Jovem"</span>;
+                </div>
+                <div>}</div>
+              </div>
+            </div>
+
+            <div class="bg-white/70 rounded-xl p-6">
+              <h4 class="font-semibold mb-4">Pergunta:</h4>
+              <p class="mb-4">Qual será a saída para idade = 65? Por quê?</p>
+              <button
+                onclick="_mostrarAnalise()"
+                class="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
+              >
+                Dica para Reflexão
+              </button>
+              <div
+                id="analiseResultado"
+                class="mt-4 p-4 bg-orange-50 rounded-lg hidden"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Atividade 3 -->
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3"
+                >💻</span
+              >
+              Atividade 3: Projetos Práticos
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div
+                class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200"
+              >
+                <h4 class="font-semibold text-blue-800 mb-3">
+                  🔺 Classificador de Triângulos
+                </h4>
+                <p class="text-blue-600 text-sm mb-4">
+                  Classifique triângulos pelos lados
+                </p>
+                <ul class="text-xs text-blue-700 space-y-1">
+                  <li>• Equilátero: 3 lados iguais</li>
+                  <li>• Isósceles: 2 lados iguais</li>
+                  <li>• Escaleno: 3 lados diferentes</li>
+                  <li>• Validar se forma triângulo</li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200"
+              >
+                <h4 class="font-semibold text-green-800 mb-3">
+                  ⚡ Calculadora de Energia
+                </h4>
+                <p class="text-green-600 text-sm mb-4">
+                  Calcule tarifa por faixas de consumo
+                </p>
+                <ul class="text-xs text-green-700 space-y-1">
+                  <li>• 0-100 kWh: R$ 0,50</li>
+                  <li>• 101-200 kWh: R$ 0,75</li>
+                  <li>• 200+ kWh: R$ 1,00</li>
+                  <li>• Calcular valor total</li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-200"
+              >
+                <h4 class="font-semibold text-purple-800 mb-3">
+                  ⚖️ Classificador de IMC
+                </h4>
+                <p class="text-purple-600 text-sm mb-4">
+                  Calcule e classifique o IMC
+                </p>
+                <ul class="text-xs text-purple-700 space-y-1">
+                  <li>• Calcular IMC = peso/altura²</li>
+                  <li>• Classificar pela OMS</li>
+                  <li>• Dar recomendações</li>
+                  <li>• Validar dados de entrada</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Laboratório -->
+      <div id="slide-7" class="slide hidden">
+        <div class="text-center mb-12">
+          <div
+            class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-cyan-400 to-blue-400 rounded-full mb-6"
+          >
+            <span class="text-3xl">🔬</span>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            Laboratório Prático
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Sistemas de decisão complexos do mundo real
+          </p>
+        </div>
+
+        <!-- Configuração -->
+        <div
+          class="bg-gradient-to-r from-pastel-blue to-pastel-purple rounded-2xl p-8 mb-8"
+        >
+          <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+            <span class="mr-3">🎯</span>Configuração do Ambiente
+          </h3>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white/70 rounded-xl p-6">
+              <h4 class="font-semibold mb-4">Passos iniciais:</h4>
+              <ol class="space-y-3 text-sm">
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 text-xs"
+                    >1</span
+                  >
+                  <span>Abra sua IDE Java (Eclipse, IntelliJ, VS Code)</span>
+                </li>
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 text-xs"
+                    >2</span
+                  >
+                  <span>Crie um novo projeto "SistemasDecisao"</span>
+                </li>
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 text-xs"
+                    >3</span
+                  >
+                  <span>Configure a estrutura de pacotes</span>
+                </li>
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 text-xs"
+                    >4</span
+                  >
+                  <span>Importe Scanner para entrada de dados</span>
+                </li>
+              </ol>
+            </div>
+            <div class="bg-white/70 rounded-xl p-6">
+              <h4 class="font-semibold mb-4">Estrutura sugerida:</h4>
+              <div
+                class="bg-gray-900 rounded-lg p-4 text-green-400 font-mono text-xs"
+              >
+                <div>SistemasDecisao/</div>
+                <div class="ml-2">├── src/</div>
+                <div class="ml-4">├── CaixaEletronico.java</div>
+                <div class="ml-4">├── SistemaNotas.java</div>
+                <div class="ml-4">├── CalculadoraFrete.java</div>
+                <div class="ml-4">└── JogoAdivinhacao.java</div>
+                <div class="ml-2">└── README.md</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sistemas para implementar -->
+        <div class="space-y-8">
+          <!-- Sistema 1: Caixa Eletrônico -->
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3"
+                >💰</span
+              >
+              Sistema 1: Caixa Eletrônico
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-semibold mb-4">Funcionalidades:</h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                    Verificar saldo atual
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                    Sacar dinheiro (validar saldo)
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                    Depositar dinheiro
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                    Transferir entre contas
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                    Validar PIN de segurança
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="font-semibold mb-4">Estrutura base:</h4>
+                <div
+                  class="bg-gray-900 rounded-lg p-4 text-green-400 font-mono text-xs overflow-x-auto"
+                >
+                  <div>
+                    <span class="text-purple-400">public class</span>
+                    <span class="text-blue-400">CaixaEletronico</span> {
+                  </div>
+                  <div class="ml-4">
+                    <span class="text-purple-400">private double</span> saldo =
+                    1000.0;
+                  </div>
+                  <div class="ml-4">
+                    <span class="text-purple-400">private String</span> pin =
+                    <span class="text-yellow-300">"1234"</span>;
+                  </div>
+                  <div class="mt-2 ml-4">
+                    <span class="text-purple-400">public boolean</span>
+                    validarPin(<span class="text-blue-400">String</span>
+                    pinDigitado) {
+                  </div>
+                  <div class="ml-8 text-yellow-300">
+                    // Implementar validação
+                  </div>
+                  <div class="ml-4">}</div>
+                  <div class="mt-2 ml-4">
+                    <span class="text-purple-400">public void</span> sacar(<span
+                      class="text-purple-400"
+                      >double</span
+                    >
+                    valor) {
+                  </div>
+                  <div class="ml-8 text-yellow-300">
+                    // Implementar saque com validações
+                  </div>
+                  <div class="ml-4">}</div>
+                  <div>}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sistema 2: Avaliação Escolar -->
+          <div
+            class="bg-gradient-to-r from-pastel-green to-pastel-blue rounded-2xl p-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3"
+                >🎓</span
+              >
+              Sistema 2: Avaliação Escolar Completa
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white/70 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Critérios de aprovação:</h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                      >1</span
+                    >
+                    <div>
+                      <strong>Média das 4 notas bimestrais</strong>
+                      <p class="text-gray-600">Peso igual para todas</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                      >2</span
+                    >
+                    <div>
+                      <strong>Frequência mínima de 75%</strong>
+                      <p class="text-gray-600">Obrigatória para aprovação</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start">
+                    <span
+                      class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                      >3</span
+                    >
+                    <div>
+                      <strong>Recuperação: média 5.0-6.9</strong>
+                      <p class="text-gray-600">Com frequência adequada</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-white/70 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Regras de decisão:</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="bg-green-100 p-2 rounded">
+                    <strong>Aprovação direta:</strong> Média ≥ 7.0 + Freq ≥ 75%
+                  </div>
+                  <div class="bg-yellow-100 p-2 rounded">
+                    <strong>Recuperação:</strong> Média 5.0-6.9 + Freq ≥ 75%
+                  </div>
+                  <div class="bg-red-100 p-2 rounded">
+                    <strong>Reprovação:</strong> Média < 5.0 ou Freq < 75%
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sistema 3: Calculadora de Frete -->
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mr-3"
+                >📦</span
+              >
+              Sistema 3: Calculadora de Frete Inteligente
+            </h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-orange-50 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Faixas de peso:</h4>
+                <div class="space-y-2 text-sm">
+                  <div>Até 1kg: <strong>R$ 10,00</strong></div>
+                  <div>1-5kg: <strong>R$ 15,00</strong></div>
+                  <div>5-10kg: <strong>R$ 25,00</strong></div>
+                  <div>Acima 10kg: <strong>R$ 35,00</strong></div>
+                </div>
+              </div>
+
+              <div class="bg-blue-50 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Modificadores:</h4>
+                <div class="space-y-2 text-sm">
+                  <div>Cliente VIP: <strong>-10%</strong></div>
+                  <div>Entrega expressa: <strong>+50%</strong></div>
+                  <div>Seguro: <strong>+R$ 5,00</strong></div>
+                  <div>Distância > 100km: <strong>+20%</strong></div>
+                </div>
+              </div>
+
+              <div class="bg-green-50 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Validações:</h4>
+                <div class="space-y-2 text-sm">
+                  <div>Peso > 0</div>
+                  <div>Distância > 0</div>
+                  <div>CEP válido</div>
+                  <div>Valor mínimo R$ 5,00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sistema 4: Jogo de Adivinhação -->
+          <div
+            class="bg-gradient-to-r from-pastel-yellow to-pastel-blue rounded-2xl p-8"
+          >
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+            >
+              <span
+                class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3"
+                >🎮</span
+              >
+              Sistema 4: Jogo de Adivinhação Avançado
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white/70 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Mecânicas do jogo:</h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <span
+                      class="w-2 h-2 bg-purple-400 rounded-full mr-3"
+                    ></span>
+                    Número aleatório entre 1-100
+                  </li>
+                  <li class="flex items-center">
+                    <span
+                      class="w-2 h-2 bg-purple-400 rounded-full mr-3"
+                    ></span>
+                    Máximo 7 tentativas
+                  </li>
+                  <li class="flex items-center">
+                    <span
+                      class="w-2 h-2 bg-purple-400 rounded-full mr-3"
+                    ></span>
+                    Dicas: "maior" ou "menor"
+                  </li>
+                  <li class="flex items-center">
+                    <span
+                      class="w-2 h-2 bg-purple-400 rounded-full mr-3"
+                    ></span>
+                    Sistema de pontuação
+                  </li>
+                  <li class="flex items-center">
+                    <span
+                      class="w-2 h-2 bg-purple-400 rounded-full mr-3"
+                    ></span>
+                    Níveis de dificuldade
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-white/70 rounded-xl p-6">
+                <h4 class="font-semibold mb-4">Sistema de pontuação:</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="bg-green-100 p-2 rounded">
+                    <strong>1-2 tentativas:</strong> 1000 pontos
+                  </div>
+                  <div class="bg-blue-100 p-2 rounded">
+                    <strong>3-4 tentativas:</strong> 500 pontos
+                  </div>
+                  <div class="bg-yellow-100 p-2 rounded">
+                    <strong>5-6 tentativas:</strong> 200 pontos
+                  </div>
+                  <div class="bg-red-100 p-2 rounded">
+                    <strong>7 tentativas:</strong> 100 pontos
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teste e Validação -->
+        <div
+          class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg mt-8"
+        >
+          <h3
+            class="text-xl font-semibold text-gray-800 mb-6 flex items-center"
+          >
+            <span
+              class="w-8 h-8 bg-cyan-100 rounded-lg flex items-center justify-center mr-3"
+              >🧪</span
+            >
+            Teste e Validação
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-semibold mb-4">Estratégias de teste:</h4>
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                    >1</span
+                  >
+                  <div>
+                    <strong>Teste unitário</strong>
+                    <p class="text-gray-600">Cada função individualmente</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                    >2</span
+                  >
+                  <div>
+                    <strong>Casos extremos</strong>
+                    <p class="text-gray-600">Valores limites e inválidos</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                    >3</span
+                  >
+                  <div>
+                    <strong>Teste de integração</strong>
+                    <p class="text-gray-600">Sistemas completos funcionando</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-semibold mb-4">Documentação:</h4>
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                    >📝</span
+                  >
+                  <div>
+                    <strong>Comente o código</strong>
+                    <p class="text-gray-600">Explique a lógica complexa</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                    >📋</span
+                  >
+                  <div>
+                    <strong>Crie manual do usuário</strong>
+                    <p class="text-gray-600">Como usar cada sistema</p>
+                  </div>
+                </li>
+                <li class="flex items-start">
+                  <span
+                    class="w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center mr-3 mt-1 text-white text-xs"
+                    >🐛</span
+                  >
+                  <div>
+                    <strong>Documente bugs conhecidos</strong>
+                    <p class="text-gray-600">E suas possíveis soluções</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 backdrop-blur-sm border-t border-gray-200 mt-16">
+      <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+        <p class="text-gray-600">
+          🎓 Estruturas de Seleção Composta • Lógica de Programação I<br />
+          <span class="text-sm"
+            >Use as setas do teclado para navegar entre os slides</span
+          >
+        </p>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
